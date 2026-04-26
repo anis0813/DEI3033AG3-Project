@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AwasScam AI - Pelindung Anda</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; line-height: 1.6; }
+        header { background-color: #004a99; color: white; padding: 30px 20px; text-align: center; }
+        h1 { font-size: 36px; margin: 0; }
+        p.subtitle { font-size: 22px; margin-top: 10px; }
+
+        .container { max-width: 800px; margin: 30px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .section-title { color: #d9534f; border-bottom: 2px solid #d9534f; padding-bottom: 10px; font-size: 28px; }
+
+        .form-group { margin: 25px 0; }
+        label { font-size: 22px; font-weight: bold; display: block; margin-bottom: 10px; }
+        textarea { width: 100%; padding: 15px; font-size: 18px; border: 2px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+
+        .btn-submit { background-color: #28a745; color: white; padding: 20px 40px; font-size: 24px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; width: 100%; display: block; margin-top: 20px; transition: 0.3s; }
+        .btn-submit:hover { background-color: #218838; }
+        .btn-submit:disabled { background-color: #6c757d; cursor: not-allowed; }
+
+        #loadingMessage { display: none; text-align: center; margin-top: 30px; padding: 20px; background-color: #e9ecef; border-radius: 8px; }
+        .spinner { font-size: 40px; animation: spin 2s linear infinite; display: inline-block; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Kotak Keputusan */
+        #resultScam { display: none; margin-top: 30px; padding: 25px; background-color: #f8d7da; color: #721c24; border-left: 10px solid #dc3545; border-radius: 8px; }
+        #resultSafe { display: none; margin-top: 30px; padding: 25px; background-color: #d4edda; color: #155724; border-left: 10px solid #28a745; border-radius: 8px; }
+
+        h3 { font-size: 28px; margin-top: 0; }
+        p.result-text { font-size: 20px; }
+        .action-step { background-color: white; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #ccc; }
+
+        /* Tutorial Copy Paste (Biru Lembut) */
+        .tutorial-card { background-color: #e2f0fb; border-left: 10px solid #4da3ff; padding: 20px; margin-bottom: 30px; border-radius: 8px; }
+        .tutorial-card h2 { margin-top: 0; font-size: 24px; color: #004a99; }
+        .tutorial-list { font-size: 18px; color: #333; }
+        .tutorial-list li { margin-bottom: 12px; }
+
+        /* Info Card Biasa (Kuning) */
+        .info-card { background-color: #fff3cd; border-left: 10px solid #ffc107; padding: 20px; margin-top: 50px; border-radius: 8px; }
+        .info-card h2 { margin-top: 0; font-size: 26px; }
+        .info-list { font-size: 20px; }
+        .info-list li { margin-bottom: 15px; }
+
+        /* Gaya Untuk Seksyen Pendidikan Tambahan */
+        .section-card { border: 2px solid #e0e0e0; padding: 25px; margin-top: 30px; border-radius: 10px; background-color: #fafafa; }
+        .badge { background-color: #6c757d; color: white; padding: 5px 12px; font-size: 14px; font-weight: bold; border-radius: 20px; display: inline-block; margin-bottom: 10px; letter-spacing: 1px; }
+        .section-card h2 { margin-top: 0; font-size: 26px; color: #333; }
+        .section-card p { font-size: 18px; color: #555; }
+        .scam-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .example-box { background-color: white; padding: 15px 20px; border-radius: 8px; border-left: 6px solid #fd7e14; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .example-box h4 { margin: 0 0 10px 0; font-size: 20px; color: #004a99; }
+        .example-box p { margin: 0; font-size: 18px; color: #444; }
+
+        /* Kotak Kecemasan Baru (Merah) */
+        .emergency-card { background-color: #f8d7da; border-left: 10px solid #dc3545; padding: 20px; margin-top: 30px; border-radius: 8px; }
+        .emergency-card h2 { margin-top: 0; font-size: 26px; color: #721c24; }
+        .emergency-number { font-size: 45px; font-weight: bold; color: #dc3545; text-align: center; margin: 15px 0; background: white; padding: 10px; border-radius: 10px; border: 2px dashed #dc3545; }
+        .emergency-list { font-size: 20px; color: #721c24; }
+        .emergency-list li { margin-bottom: 15px; }
+
+        footer { text-align: center; padding: 20px; font-size: 16px; color: #777; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AwasScam AI 🛡️</h1>
+    <p class="subtitle">Semak sebelum klik. Kami bantu pakcik dan makcik kenali penipu.</p>
+</header>
+
+<div class="container">
+    <h2 class="section-title">Semak Mesej Atau Pautan (Link)</h2>
+    <p style="font-size: 20px;">Sila tampal mesej atau <em>link</em> yang pakcik/makcik terima di bawah:</p>
+
+    <div class="tutorial-card">
+        <h2>📱 Tak Tahu Macam Mana Nak Letak Mesej Di Sini?</h2>
+        <ol class="tutorial-list">
+            <li>Buka WhatsApp. <strong>Tekan lama-lama</strong> pada mesej yang mencurigakan itu sampai keluar warna biru/kelabu.</li>
+            <li>Di bahagian atas skrin WhatsApp, cari butang <strong>'Copy'</strong> (biasanya rupa macam dua petak bertindih) atau tekan tiga titik dan pilih 'Copy'.</li>
+            <li>Datang balik ke laman web ini. <strong>Tekan lama-lama</strong> di dalam kotak putih di bawah.</li>
+            <li>Bila keluar perkataan <strong>'Paste' atau 'Tampal'</strong>, tekan perkataan itu. Siap!</li>
+        </ol>
+    </div>
+
+    <form id="scamForm">
+        <div class="form-group">
+            <label for="scamText">Tampal Di Sini:</label>
+            <textarea id="scamText" rows="5" placeholder="Tekan lama-lama di sini dan pilih 'Paste' / 'Tampal' ..."></textarea>
+        </div>
+
+        <button type="button" id="btnSubmit" class="btn-submit" onclick="simulateAI()">Minta AI Semak Sekarang</button>
+    </form>
+
+    <div id="loadingMessage">
+        <span class="spinner">⚙️</span>
+        <p style="font-size: 22px; color: #004a99; font-weight: bold; margin-top: 15px;">AI sedang menganalisis... Sila tunggu sebentar.</p>
+    </div>
+
+    <div id="resultScam">
+        <h3>🚨 AMARAN: RISIKO SCAM TINGGI!</h3>
+        <p class="result-text">Maklumat atau pautan (link) yang dihantar ini dikesan sebagai <strong>CUBAAN MENIPU</strong>.</p>
+        <div class="action-step">
+            <strong>Tindakan Pakcik/Makcik:</strong>
+            <p style="color: #dc3545; font-weight: bold; font-size: 18px;">JANGAN KLIK sebarang pautan dan SILA PADAM mesej ini sekarang juga.</p>
+        </div>
+    </div>
+
+    <div id="resultSafe">
+        <h3>✅ STATUS: SELAMAT</h3>
+        <p class="result-text">Mesej yang dihantar ini dikesan <strong>BIASA DAN SELAMAT</strong>.</p>
+        <div class="action-step">
+            <strong>Makluman:</strong>
+            <p style="color: #155724; font-size: 18px;">Tiada unsur penipuan atau pautan berbahaya dikesan. Namun, sentiasa berhati-hati.</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h2>Bagaimana Hendak Kenali Scam?</h2>
+        <ul class="info-list">
+            <li>🚨 <strong>Pautan (Link) Pelik:</strong> Jangan klik tulisan berwarna biru (link) dari nombor yang tidak dikenali.</li>
+            <li>💰 <strong>Hadiah Wang Tunai:</strong> Jangan percaya jika tiba-tiba menang cabutan bertuah.</li>
+            <li>🔑 <strong>Minta Nombor OTP:</strong> Jangan beri nombor 6-digit kepada sesiapa!</li>
+        </ul>
+    </div>
+
+    <section id="pendidikan" class="section-card">
+        <span class="badge">KOLEKSI TAKTIK PENIPU</span>
+        <h2>Kenali Wajah Penipu</h2>
+        <p>Penipu selalunya guna taktik menakutkan atau menjanjikan hadiah besar. Ini contohnya:</p>
+        
+        <div class="scam-grid">
+            <div class="example-box">
+                <h4>💼 Menyamar LHDN/Polis</h4>
+                <p><i>"RM0.00: Anda ada waran tangkap dari LHDN tunggakan RM3,500. Jelaskan segera atau ditangkap. Klik: lhdn-gov-portal.icu"</i></p>
+            </div>
+            <div class="example-box">
+                <h4>🎁 Menang Hadiah Besar</h4>
+                <p><i>"Tahniah! Nombor bertuah anda menang cabutan RM10,000 dari MySejahtera. Tebus hadiah anda di: bit.ly/mysejahtera-cabutan"</i></p>
+            </div>
+            <div class="example-box">
+                <h4>🏦 Bank Bermasalah</h4>
+                <p><i>"Mesej Maybank: Akaun anda telah disekat kerana aktiviti curiga. Sila log masuk segera untuk aktifkan di: maybank-verify.info"</i></p>
+            </div>
+        </div>
+    </section>
+
+    <div class="emergency-card">
+        <h2>🚨 Apa Nak Buat Jika Sudah Terkena Scam?</h2>
+        <p style="font-size: 18px; color: #721c24;">Jika pakcik/makcik telah tertekan pautan (link) bahaya atau telah memindahkan duit, ikut langkah ini SEGERA:</p>
+        
+        <ul class="emergency-list">
+            <li><strong>1. JANGAN PANIK:</strong> Bertenang. Jangan padam perbualan dengan penipu kerana ia boleh jadi bukti polis.</li>
+            <li><strong>2. HUBUNGI BANK:</strong> Telefon bank pakcik/makcik dengan segera untuk sekat kad dan akaun bank.</li>
+            <li><strong>3. TELEFON PUSAT RESPON SCAM (NSRC):</strong> Hubungi talian bantuan kecemasan negara di bawah (Operasi: 8 pagi - 8 malam).</li>
+        </ul>
+        
+        <div class="emergency-number">📞 Hubungi: 997</div>
+        
+        <ul class="emergency-list">
+            <li><strong>4. BUAT LAPORAN POLIS:</strong> Pergi ke balai polis yang berdekatan secepat mungkin dengan membawa segala bukti mesej.</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>&copy; 2026 AwasScam AI - Projek Keselamatan Komuniti</footer>
+
+<script>
+    function simulateAI() {
+        var textInput = document.getElementById("scamText").value.toLowerCase(); 
+
+        if(textInput.trim() === "") {
+            alert("Tolong masukkan teks atau link dahulu ya pakcik/makcik.");
+            return;
+        }
+
+        document.getElementById("loadingMessage").style.display = "block";
+        document.getElementById("resultScam").style.display = "none";
+        document.getElementById("resultSafe").style.display = "none";
+        
+        var btn = document.getElementById("btnSubmit");
+        btn.disabled = true;
+        btn.innerText = "Sistem Sedang Menyemak...";
+
+        setTimeout(function() {
+            document.getElementById("loadingMessage").style.display = "none";
+            
+            // LOGIK AI
+            var scamKeywords = [
+                "tahniah", "hadiah", "menang", "bank", "duit", "link", "klik", "sekat", "wang", "otp", "tac", "kemaskini",
+                "http", "https", "www", ".com", ".my", "bit.ly", "wa.me", "t.me", ".xyz", ".net", "api.whatsapp"
+            ];
+            var isScam = false;
+
+            for (var i = 0; i < scamKeywords.length; i++) {
+                if (textInput.includes(scamKeywords[i])) {
+                    isScam = true;
+                    break;
+                }
+            }
+
+            if (isScam) {
+                document.getElementById("resultScam").style.display = "block";
+            } else {
+                document.getElementById("resultSafe").style.display = "block";
+            }
+            
+            btn.disabled = false;
+            btn.innerText = "Semak Mesej Lain";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
